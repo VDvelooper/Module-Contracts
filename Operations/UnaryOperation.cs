@@ -1,15 +1,12 @@
 ﻿using ModuleContracts.Abstractions.Operations;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using ModuleContracts.Operations.Experssions;
 
 namespace ModuleContracts.Operations
 {
-    public class UnaryOperation
+    public class UnaryOperation : IOperation, UnaryExpression
     {
         public IOperation Operation { get; private set; }
-        public OperationInOutData Data { get; private set; }
+        public OperationData Data { get; private set; }
         public string Raw
         {
             get
@@ -45,10 +42,16 @@ namespace ModuleContracts.Operations
             }
         }
 
-        public UnaryOperation(IOperation operation, OperationInOutData data)
+        public UnaryOperation(IOperation operation, OperationData data)
         {
             Operation = operation;
             Data = data;
+        }
+
+        public override object Evaluate()
+        {
+
+            return null;
         }
 
         public bool IsAnyDataTypeCorrect()

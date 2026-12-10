@@ -1,8 +1,9 @@
 ﻿using ModuleContracts.Abstractions;
+using ModuleContracts.Operations.Expressions;
 
 namespace ModuleContracts.Operations
 {
-    public class ArgumentOperation
+    public class ArgumentOperation : IExperssion
     {
         public string Raw;
         public ICommand Command;

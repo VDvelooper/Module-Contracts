@@ -5,9 +5,9 @@ namespace ModuleContracts.Operations
     public class BinaryOperation
     {
         public IOperation Operation { get; private set; }
-        public List<OperationInOutData> Data { get; private set; }
+        public List<OperationData> Data { get; private set; }
 
-        public BinaryOperation(IOperation operation, List<OperationInOutData> data)
+        public BinaryOperation(IOperation operation, List<OperationData> data)
         {
             Operation = operation;
             Data = data;
@@ -15,7 +15,7 @@ namespace ModuleContracts.Operations
 
         public bool IsAnyDataTypeCorrect()
         {
-            foreach (OperationInOutData oiod in Data)
+            foreach (OperationData oiod in Data)
             {
                 if (oiod.DoubleValue != null)
                 {
@@ -46,7 +46,7 @@ namespace ModuleContracts.Operations
         {
             bool foundEmpty = false;
 
-            foreach (OperationInOutData oiod in Data)
+            foreach (OperationData oiod in Data)
             {
                 foundEmpty = string.IsNullOrWhiteSpace(oiod.StringValue) && oiod.BoolValue == null && oiod.DoubleValue == null;
             }

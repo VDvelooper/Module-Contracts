@@ -6,10 +6,10 @@ namespace ModuleContracts.Abstractions
 {
     public interface ICommand
     {
-        abstract string Syntax { get; }
-        abstract int RequiredArgCount { get; }
-        abstract int OptionalArgCount { get; }
-        abstract string Description { get; }
+        string Syntax { get; }
+        int RequiredArgCount { get; }
+        int OptionalArgCount { get; }
+        string Description { get; }
         ModuleBase? ParentModule { get; }
 
         /// <summary>
@@ -25,7 +25,7 @@ namespace ModuleContracts.Abstractions
         /// <returns>The command body's execution success.</returns>
         IFeedback Execute(ArgumentOperation userInput)
         {
-            return Run(userInput) ?? new ExpectedInput(); 
+            return Run(userInput) ?? new ExpectedInput();
         }
     }
 }

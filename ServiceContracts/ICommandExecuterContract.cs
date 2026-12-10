@@ -4,6 +4,6 @@ namespace ModuleContracts.ServiceContracts
 {
     public interface ICommandExecuterContract
     {
-        void ExecuteCommand(ArgumentOperation? userInput);
+        void ExecuteCommandChain(OperationChain? operationChain);
     }
 }

@@ -2,6 +2,7 @@
 using ModuleContracts.Feedback;
 using ModuleContracts.Feedback.Error;
 using ModuleContracts.Operations;
+using ModuleContracts.Commands.BaseCommands;
 
 namespace ModuleContracts.Abstractions
 {

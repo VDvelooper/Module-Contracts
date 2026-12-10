@@ -1,8 +1,9 @@
 ﻿using ModuleContracts.Feedback.Error;
 using ModuleContracts.Feedback;
 using ModuleContracts.Operations;
+using ModuleContracts.Abstractions;
 
-namespace ModuleContracts.Abstractions
+namespace ModuleContracts.Commands.BaseCommands
 {
     internal class CMD_ModuleExecute : ICommand
     {

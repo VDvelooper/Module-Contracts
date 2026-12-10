@@ -15,10 +15,10 @@ namespace ModuleContracts.Operations
             Dictionary<int, BinaryOperation> binaryOperations,
             List<ParsedFlag> parsedFlags)
         { 
-            ArgumentOperations = argumentOperations.Count > 0 ? argumentOperations : null;
-            UnaryOperations = unaryOperations.Count > 0 ? unaryOperations : null;
-            BinaryOperations = binaryOperations.Count > 0 ? binaryOperations : null;
-            Flags = parsedFlags.Count > 0 ? parsedFlags : null;
+            ArgumentOperations = argumentOperations.Count > 0 ? argumentOperations : new Dictionary<int, ArgumentOperation>();
+            UnaryOperations = unaryOperations.Count > 0 ? unaryOperations : new Dictionary<int, UnaryOperation>();
+            BinaryOperations = binaryOperations.Count > 0 ? binaryOperations : new Dictionary<int, BinaryOperation>();
+            Flags = parsedFlags.Count > 0 ? parsedFlags : new List<ParsedFlag>();
         }
 
         // idk hogy kell-e ez, csak átmásoltam a volt UserInput osztályból
