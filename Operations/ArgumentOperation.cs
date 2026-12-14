@@ -1,44 +1,56 @@
 ﻿using ModuleContracts.Abstractions;
-using ModuleContracts.Operations.Expressions;
+using ModuleContracts.Abstractions.Operations;
 
 namespace ModuleContracts.Operations
 {
-    public class ArgumentOperation : IExperssion
+    public class ArgumentOperation
     {
-        public string Raw;
-        public ICommand Command;
+        public string RawInput;
+        public ArgumentExpression Command;
 
-        public List<string> RequiredArgs;
-        public int RequiredArgsCount;
-
-        public List<string> OptionalArgs;
-        public int OptionalArgsCount;
-
-        public bool ContainsRequiredArgs 
-        { 
-            get {
-                if (RequiredArgsCount > 0)
-                    return RequiredArgs.Count > 0;
-                else return true;
-            } 
-        }
-        public bool ContainsOptionalArgs
+        public OperationData Data
         {
-            get {
-                if (RequiredArgsCount > 0)
-                    return OptionalArgs.Count > 0;
-                else return true;
+            get { return _data; }
+            set
+            {
+                _data = value;
+                FillArgsList();
             }
         }
+
+        public List<string> RequiredArgs;
+        public List<string> OptionalArgs;
         
-        public ArgumentOperation(ICommand command, List<string> requiredArgs, int requiredArgsCount, List<string> optionalArgs, int optionalArgsCount, string raw) 
+        public ArgumentOperation(ArgumentExpression command, string raw) 
         {
-            Raw = raw;
+            RawInput = raw;
             Command = command;
-            RequiredArgs = requiredArgs;
-            RequiredArgsCount = requiredArgsCount;
-            OptionalArgs = optionalArgs;
-            OptionalArgsCount = optionalArgsCount;
         }
+
+        private void FillArgsList()
+        {
+            if (Data == null) return;
+
+            List<string> allArguments;
+
+            if (!Data.TryQuerryData<List<string>>(out allArguments)) return;
+            if (allArguments.Count == 0) return;
+
+            for (int i = 0; i < allArguments.Count; i++)
+            {
+                string arg = allArguments[i];
+
+                if (Command.RequiredArgCount - 1 - i > 0)
+                {
+                    RequiredArgs.Add(arg);
+                }
+                else if (Command.OptionalArgCount - 1 - i > 0)
+                {
+                    OptionalArgs.Add(arg);
+                }
+            }
+        }
+
+        private OperationData _data;
     }
 }

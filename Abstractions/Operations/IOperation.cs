@@ -1,4 +1,5 @@
 ﻿using ModuleContracts.Operations.Expressions;
+using System.Net;
 
 namespace ModuleContracts.Abstractions.Operations
 {
@@ -8,9 +9,5 @@ namespace ModuleContracts.Abstractions.Operations
         public string OperationSymbol { get; }
         public int OperandCount { get; }
         public bool OperandBeforeSymbol { get; set; }
-        
-        //public OperationData? Execute(List<OperationData> data);
-        public bool TryConvertToOprType(string raw, out OperationData operands); // dont need
-        public bool TryConvertToOprType(List<string> raw, out List<OperationData>? operands); // dont need
     }
 }

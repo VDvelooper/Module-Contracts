@@ -1,8 +1,9 @@
-﻿using ModuleContracts.Operations.Expressions;
+﻿using ModuleContracts.Abstractions.Operations;
+using ModuleContracts.Operations.Expressions;
 
 namespace ModuleContracts.Operations.Experssions
 {
-    public abstract class UnaryExpression : IExperssion
+    public abstract class UnaryExpression : IExpression
     {
         public object Operand { get; private set; }
         public Type OperandType { get; private set; } // rename to -> ValueType
@@ -12,13 +13,11 @@ namespace ModuleContracts.Operations.Experssions
             OperandType = valueType;
         }
 
-        public abstract object Evaluate();
+        public abstract object Evaluate(OperationData data);
 
         public bool CheckOperandTypeCorrection(object newOperandValue)
         {
-
             return newOperandValue.GetType() == OperandType;
-
         }
 
         public bool TryAssignOperand(object newOperandValue)

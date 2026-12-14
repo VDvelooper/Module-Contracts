@@ -1,9 +1,8 @@
 ﻿using ModuleContracts.Abstractions.Operations;
-using ModuleContracts.Operations.Experssions;
 
 namespace ModuleContracts.Operations
 {
-    public class UnaryOperation : IOperation, UnaryExpression
+    public class UnaryOperation
     {
         public IOperation Operation { get; private set; }
         public OperationData Data { get; private set; }
@@ -46,12 +45,6 @@ namespace ModuleContracts.Operations
         {
             Operation = operation;
             Data = data;
-        }
-
-        public override object Evaluate()
-        {
-
-            return null;
         }
 
         public bool IsAnyDataTypeCorrect()

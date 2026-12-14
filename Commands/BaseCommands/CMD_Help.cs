@@ -4,7 +4,7 @@ using ModuleContracts.Operations;
 
 namespace ModuleContracts.Commands.BaseCommands
 {
-    internal class CMD_Help : ICommand
+    internal class CMD_Help : Abstractions.ArgumentExpression
     {
         public string Syntax { get; }
         public int RequiredArgCount { get; }

@@ -13,8 +13,8 @@ namespace ModuleContracts.Abstractions
         public bool IsProgram { get; private set; }
         public bool ModuleConfigLoaded { get; private set; }
         
-        public List<ICommand> BaseCommands { get; private set; }
-        public List<ICommand> SubCommands { get; private set; }
+        public List<ArgumentExpression> BaseCommands { get; private set; }
+        public List<ArgumentExpression> SubCommands { get; private set; }
 
 
         public Contracts Contracts { get; private set; }
@@ -50,13 +50,13 @@ namespace ModuleContracts.Abstractions
 
             ModuleConfigLoaded = TryLoadBaseModuleConfig();
 
-            SubCommands = new List<ICommand>();
+            SubCommands = new List<ArgumentExpression>();
 
             CMD_Exit cmd_exit = new CMD_Exit("exit", 0, 0, "Exits the Module if it is a seperate program like module.", this);
             CMD_Help cmd_help = new CMD_Help("help", 0, 1, "Writes out all avalible commands in the current module.", this);
             CMD_ModuleExecute cmd_moduleExecute = new CMD_ModuleExecute(ModuleCommand, 0, int.MaxValue, "Writes out all avalible commands in the current module.", this);
 
-            BaseCommands = new List<ICommand>()
+            BaseCommands = new List<ArgumentExpression>()
             {
                 cmd_exit,
                 cmd_help,

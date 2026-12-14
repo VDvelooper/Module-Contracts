@@ -1,39 +1,39 @@
 ﻿using ModuleContracts.Operations;
+using System.Diagnostics;
 
 namespace ModuleContracts.Abstractions.Operations
 {
+    public class DataContainer
+    {
+        public Dictionary<Type, object> Data;
+
+        public DataContainer(object brokeassNigga) 
+        { 
+            Data = new Dictionary<Type, object>();
+        }
+
+    }
+
     public class OperationData
     {
-        private bool? _bool = null;
-        private double? _double = null;
-        private string? _string = null;
+        private object? _data = null;
 
-        public bool? BoolValue
+        public OperationData(object? data)
         {
-            get { return _bool; }
-            set { if (value != null) _bool = value; }
-        }
-        public double? DoubleValue
-        {
-            get { return _double; }
-            set { if (value != null) _double = value; }
-        }
-        public string? StringValue
-        {
-            get { return _string; }
-            set { if (value != null) _bool = value; }
+            _data = data;
         }
 
-        public UnaryOperation? OperationResult { get; } = null;
-
-        public bool TryQuerryData(out bool? boolValue, out double? doubleValue, out string? stringValue)
+        public bool TryQuerryData<T>(out T data)
         {
-            boolValue = BoolValue;
-            doubleValue = DoubleValue;
-            stringValue = StringValue;
+            data = default!;
 
-            return BoolValue == null || DoubleValue == null || StringValue == null;
+            if (_data == null) return false;
+
+            data = (T)_data;
+
+            if (data == null) return false;
+
+            return true;
         }
-
     }
 }

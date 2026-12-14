@@ -5,7 +5,7 @@ using ModuleContracts.Abstractions;
 
 namespace ModuleContracts.Commands.BaseCommands
 {
-    internal class CMD_ModuleExecute : ICommand
+    internal class CMD_ModuleExecute : Abstractions.ArgumentExpression
     {
         public string Syntax { get; }
         public int RequiredArgCount { get; }
@@ -30,7 +30,7 @@ namespace ModuleContracts.Commands.BaseCommands
         {
             if (userInput.OptionalArgs.Count > 0)
             {
-                ICommand? subCommand;
+                Abstractions.ArgumentExpression? subCommand;
 
                 /*CommandRegistry.TryGetModuleCommand(userInput.OptionalArgs[0], out subCommand);
 

@@ -1,9 +1,10 @@
-﻿using ModuleContracts.Operations.Expressions;
+﻿using ModuleContracts.Abstractions.Operations;
+using ModuleContracts.Operations.Expressions;
 using System.Runtime.InteropServices;
 
 namespace ModuleContracts.Operations.Experssions
 {
-    public abstract class BinaryExperssion : IExperssion
+    public abstract class BinaryExperssion : IExpression
     {
         public object Operand1 { get; private set; }
         public object Operand2 { get; private set; }
@@ -17,7 +18,7 @@ namespace ModuleContracts.Operations.Experssions
         /// <summary>
         /// Important: when defining the Evaluate method, CHECK FOR THE OperandsType TO BE NOT NULL -> if it is then it is a bool returning operation (like == or !=)
         /// </summary>
-        public abstract object Evaluate();
+        public abstract object Evaluate(OperationData data);
 
         public bool CheckOperandTypeCorrection(object newOperandValue)
         {

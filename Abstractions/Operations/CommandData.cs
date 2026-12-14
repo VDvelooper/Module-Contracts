@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ModuleContracts.Abstractions.Operations
+﻿namespace ModuleContracts.Abstractions.Operations
 {
-    internal class CommandData
+    public class CommandData
     {
+        public List<string> RequiredArgs;
+        public List<string> OptionalArgs;
+        ModuleBase? ParentModule { get; }
 
+        public CommandData(List<string> requiredArgs, List<string> optionalArgs)
+        {
+
+        }
     }
 }
