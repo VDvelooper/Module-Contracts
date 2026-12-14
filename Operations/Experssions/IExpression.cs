@@ -2,11 +2,15 @@
 
 namespace ModuleContracts.Operations.Expressions
 {
-    public interface IExpression
+    public interface IExpression // IN SOURCE CODE NOT RUNTIME !!!
     {
+        string Name { get; }
+        string Syntax { get; }
+        Type? InputDataType { get; }
+        int RequiredInputDataCount { get; }
+        Type? OutputDataType { get; }
+        string Description { get; }
+
         object Evaluate(OperationData data);
-        //bool TryAssignOperand(object operand1, object? operand2 = null, object? operand3 = null);
-        bool CheckOperandTypeCorrection(object newOperandValue);
-        bool TryAssignOperand(object newOperandValue);
     }
 }

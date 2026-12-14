@@ -1,13 +1,26 @@
 ﻿using ModuleContracts.Operations.Expressions;
-using System.Net;
 
 namespace ModuleContracts.Abstractions.Operations
 {
-    public interface IOperation
+    public interface IOperation // ON RUNTIME !!!
     {
-        public string OperationName { get; }
-        public string OperationSymbol { get; }
-        public int OperandCount { get; }
-        public bool OperandBeforeSymbol { get; set; }
+        IExpression Definition { get; }
+        OperationData OperationData { get; }
+
+
+        public bool DoesTypeMatch(object data)
+        {
+            return data.GetType() == Definition.InputDataType;
+        }
+
+        public bool TryAssignData(object data)
+        {
+            if (data == null) return false;
+            if (data.GetType() != Definition.InputDataType) return false;
+
+            OperationData.AssingData(data);
+
+            return true;
+        }
     }
 }
