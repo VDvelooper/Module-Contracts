@@ -6,7 +6,7 @@ namespace ModuleContracts.Operations
     public class ArgumentOperation
     {
         public string RawInput;
-        public ArgumentExpression Command;
+        public ArgumentExpression Expression;
 
         public OperationData Data
         {
@@ -24,7 +24,7 @@ namespace ModuleContracts.Operations
         public ArgumentOperation(ArgumentExpression command, string raw) 
         {
             RawInput = raw;
-            Command = command;
+            Expression = command;
         }
 
         private void FillArgsList()
@@ -40,11 +40,11 @@ namespace ModuleContracts.Operations
             {
                 string arg = allArguments[i];
 
-                if (Command.RequiredArgCount - 1 - i > 0)
+                if (Expression.RequiredArgCount - 1 - i > 0)
                 {
                     RequiredArgs.Add(arg);
                 }
-                else if (Command.OptionalArgCount - 1 - i > 0)
+                else if (Expression.OptionalArgCount - 1 - i > 0)
                 {
                     OptionalArgs.Add(arg);
                 }
