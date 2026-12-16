@@ -8,7 +8,7 @@ namespace ModuleContracts.Operations
         public string RawInput;
         public ArgumentExpression Expression;
 
-        public OperationData Data
+        public OperationData? Data
         {
             get { return _data; }
             set
@@ -25,6 +25,11 @@ namespace ModuleContracts.Operations
         {
             RawInput = raw;
             Expression = command;
+
+            RequiredArgs = null!;
+            OptionalArgs = null!;
+
+            _data = null;
         }
 
         private void FillArgsList()
@@ -51,6 +56,6 @@ namespace ModuleContracts.Operations
             }
         }
 
-        private OperationData _data;
+        private OperationData? _data;
     }
 }
