@@ -5,7 +5,7 @@ namespace ModuleContracts.Abstractions.Operations
     public interface IOperation // ON RUNTIME !!!
     {
         IExpression Definition { get; }
-        OperationData OperationData { get; }
+        OperationData OperationData { get; set; }
 
 
         public bool DoesTypeMatch(object data)

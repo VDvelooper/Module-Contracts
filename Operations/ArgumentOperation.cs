@@ -1,11 +1,14 @@
 ﻿using ModuleContracts.Abstractions;
 using ModuleContracts.Abstractions.Operations;
+using ModuleContracts.Operations.Expressions;
 
 namespace ModuleContracts.Operations
 {
-    public class ArgumentOperation
+    public class ArgumentOperation : IOperation
     {
-        public string RawInput;
+        public string RawInput { get; }
+        public IExpression Definition { get; } 
+
         public ArgumentExpression Expression;
 
         public OperationData? Data
@@ -21,13 +24,15 @@ namespace ModuleContracts.Operations
         public List<string> RequiredArgs;
         public List<string> OptionalArgs;
         
-        public ArgumentOperation(ArgumentExpression command, string raw) 
+        public ArgumentOperation(ArgumentExpression expression, string raw) 
         {
             RawInput = raw;
-            Expression = command;
+            Expression = expression;
 
             RequiredArgs = null!;
             OptionalArgs = null!;
+
+            Definition = expression;
 
             _data = null;
         }
